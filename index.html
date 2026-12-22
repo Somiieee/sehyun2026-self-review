@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>2학년 자율·진로활동 자기평가서</title>
+<style>
+:root{--bg:#76211f;--deep:#5c1917;--cream:#f4ecdd;--ink:#3b1412;--red:#8a2328;--sky:#a6cddd;--line:#e0d3bd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;line-height:1.55;word-break:keep-all}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+header{color:var(--cream);text-align:center;padding:18px 0 14px}
+header svg{display:block;margin:0 auto 6px}
+header p{margin:0;color:var(--sky);font-size:13px;letter-spacing:.08em}
+h1{margin:4px 0 0;font-size:25px;line-height:1.35}
+.bar{display:flex;gap:6px;margin:0 0 14px}
+.bar i{flex:1;height:5px;border-radius:9px;background:var(--deep)}
+.bar i.on{background:var(--sky)}
+.card{background:var(--cream);border-radius:22px;padding:24px 20px;box-shadow:0 10px 30px #0003}
+section{display:none}section.show{display:block}
+h2{margin:0 0 4px;font-size:20px;color:var(--red)}
+.hint{margin:0 0 16px;font-size:14px;color:#7a5a50}
+label.f{display:block;font-weight:700;font-size:15px;margin:18px 0 7px}
+input[type=text],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fffaf0;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid #4a93b0;outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0}
+.chips span{display:inline-block;padding:9px 14px;border:1.5px solid var(--line);border-radius:99px;background:#fffaf0;font-size:14px}
+.chips input:checked+span{background:var(--red);border-color:var(--red);color:var(--cream)}
+.chips input:focus-visible+span{outline:3px solid #4a93b0}
+.chips input:disabled+span{opacity:.4}
+.group{margin:14px 0 7px;font-size:13px;font-weight:700;color:#7a5a50}
+.notice{background:#e6f0f2;border-radius:12px;padding:12px 14px;font-size:13px}
+.agree{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:14px}
+.agree input{width:20px;height:20px;accent-color:var(--red);flex:none}
+.nav{display:flex;gap:10px;margin-top:24px}
+button{font:inherit;font-weight:700;border-radius:12px;padding:13px 18px;border:1.5px solid var(--red);cursor:pointer;background:transparent;color:var(--red)}
+button.main{flex:1;background:var(--red);color:var(--cream)}
+button:disabled{opacity:.5}
+.err{color:#b00020;font-size:14px;margin:12px 0 0;min-height:1em}
+dt{font-weight:700;font-size:13px;color:var(--red);margin-top:12px}
+dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.done{text-align:center;padding:24px 0}
+footer{color:#e9cfc4;text-align:center;font-size:12px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg width="120" height="34" viewBox="0 0 120 34" aria-hidden="true" fill="none" stroke="#a6cddd" stroke-width="2.4" stroke-linecap="round">
+<path d="M60 5v24M48 17h24M52 9l16 16M68 9L52 25"/><path d="M22 12v10M17 17h10M98 12v10M93 17h10"/>
+</svg>
+<p>세현고 2026 · 2학년</p>
+<h1>올해의 나를 기록하는 시간<br>자율·진로 자기평가서</h1>
+</header>
+<div class="bar" id="bar" aria-hidden="true"></div>
+<main class="card">
+<form id="form" novalidate autocomplete="off">
+
+<section data-title="시작">
+<h2>먼저 확인해요</h2>
+<p class="hint">제출 마감: 12월 24일(목) 밤 11시 59분</p>
+<div class="notice">
+<b>개인정보 안내</b><br>
+· 목적: 학교생활기록부 작성 참고<br>
+· 항목: 학년·반·번호, 이름, 활동 답변<br>
+· 보관: 생활기록부 작성이 끝나면 삭제<br>
+· 열람·정정·삭제 요청: 담임 선생님
+</div>
+<label class="agree"><input type="checkbox" id="agree"> 안내를 확인했고 동의합니다.</label>
+<label class="f" for="code">입장 코드</label>
+<input type="text" id="code" placeholder="선생님이 알려준 코드">
+<div class="row">
+<div><label class="f" for="grade">학년</label><select id="grade"><option value="2">2학년</option></select></div>
+<div><label class="f" for="cls">반</label><select id="cls"><option value="">선택</option></select></div>
+<div><label class="f" for="num">번호</label><select id="num"><option value="">선택</option></select></div>
+</div>
+<label class="f" for="name">이름</label>
+<input type="text" id="name" maxlength="20">
+</section>
+
+<section data-title="학교 프로그램">
+<h2>학교 프로그램</h2>
+<p class="hint">참여한 것을 모두 골라요. 없으면 넘어가도 돼요.</p>
+<div class="chips" id="programs"></div>
+<label class="f" for="lecture">들은 진로특강 이름과 기억에 남는 내용</label>
+<textarea id="lecture" maxlength="1000"></textarea>
+<label class="f" for="best">가장 의미 있었던 프로그램 1개: 이름, 내가 한 활동, 알게 된 점</label>
+<textarea id="best" maxlength="1000"></textarea>
+</section>
+
+<section data-title="자율·자치">
+<h2>자율·자치활동</h2>
+<p class="hint">특히 기억에 남는 것만 <b>최대 3개</b>. 없으면 넘어가요.</p>
+<div id="autos"></div>
+<label class="f" for="autoText">내가 한 행동, 생각이나 행동이 달라진 점</label>
+<textarea id="autoText" maxlength="1000"></textarea>
+</section>
+
+<section data-title="개인활동">
+<h2>개인활동</h2>
+<p class="hint">맡았던 것을 모두 골라요.</p>
+<div class="chips" id="roles"></div>
+<label class="f" for="roleText">맡은 역할 이름, 기간, 실제로 한 일</label>
+<textarea id="roleText" maxlength="1000"></textarea>
+</section>
+
+<section data-title="학급 기여·참여">
+<h2>학급 기여와 참여</h2>
+<label class="f" for="give">학급에 기여한 점 (언제, 무엇을 했는지) · 필수</label>
+<textarea id="give" maxlength="1000"></textarea>
+<label class="f">참여한 학급 프로그램</label>
+<div class="chips" id="classes"></div>
+<label class="f" for="classText">참여한 프로그램 이름과 내가 한 역할</label>
+<textarea id="classText" maxlength="1000"></textarea>
+</section>
+
+<section data-title="확인">
+<h2>제출 전에 확인해요</h2>
+<p class="hint">실제로 한 것만 적었는지 살펴봐요.</p>
+<dl id="review"></dl>
+</section>
+
+<section data-title="완료">
+<div class="done"><h2>제출 완료!</h2><p id="doneText"></p><p class="hint">고치고 싶으면 처음부터 다시 작성해 제출하면 돼요.</p>
+<button type="button" onclick="location.reload()">처음으로</button></div>
+</section>
+
+<p class="err" id="err" role="alert"></p>
+<div class="nav" id="nav"><button type="button" id="prev">이전</button><button type="button" class="main" id="next">다음</button></div>
+</form>
+</main>
+<footer>한 해 동안 수고했어요.</footer>
+</div>
+<script>
+// 배포한 Apps Script 웹 앱 주소(…/exec)를 아래 따옴표 안에 넣으세요.
+const SCRIPT_URL = "";
+
+const PROGRAMS = ["고전인문아카데미","발명 아이디어 및 디자인 포럼","과학 주제 토론마당","과학과 방학 중 체험 프로그램","세계시민 아카데미","전공독서세미나","진로특강"];
+const AUTOS = {
+ "자치":["학급 자치활동","학급 정·부회장 선거","학생회 선거"],
+ "행사":["학급체험의 날·체험학습","스포츠대축전"],
+ "예방":["학교폭력·사이버폭력 예방, 신변보호교육","성폭력·성매매 예방교육","생명존중(자살예방)교육","아동학대·교육활동침해 예방교육"],
+ "안전·건강":["생활·교통·재난·소방 안전교육, 합동훈련","응급처치·직업안전교육","금연·약물오남용·도박 예방교육","감염병 예방·영양식생활교육"],
+ "존중·사회":["인권·양성평등·장애이해·다문화교육","통일교육·인성교육"],
+ "환경·생활":["생태전환·환경지속가능발전교육, 자원재활용","디지털시민·스마트폰 과의존 예방교육","기본생활습관·사회정서교육"]
+};
+const ROLES = ["학생회","학급임원","선거관리위원회","학급 1인 1역"];
+const CLASSES = ["멘토링","기타"];
+const FIELDS = ["code","cls","num","name","lecture","best","autoText","roleText","give","classText"];
+const KEY = "selfReviewDraft";
+const $ = id => document.getElementById(id);
+const chip = (name, v) => `<label><input type="checkbox" name="${name}" value="${v}"><span>${v}</span></label>`;
+$("programs").innerHTML = PROGRAMS.map(v => chip("programs", v)).join("");
+$("roles").innerHTML = ROLES.map(v => chip("roles", v)).join("");
+$("classes").innerHTML = CLASSES.map(v => chip("classes", v)).join("");
+$("autos").innerHTML = Object.entries(AUTOS).map(([g, l]) => `<p class="group">${g}</p><div class="chips">${l.map(v => chip("autos", v)).join("")}</div>`).join("");
+for (let i = 1; i <= 6; i++) $("cls").add(new Option(i + "반", i));
+for (let i = 1; i <= 40; i++) $("num").add(new Option(i + "번", i));
+
+const pages = [...document.querySelectorAll("section")];
+const LAST = pages.length - 2;
+let step = 0, sending = false;
+$("bar").innerHTML = "<i></i>".repeat(LAST + 1);
+const picked = n => [...document.querySelectorAll(`input[name=${n}]:checked`)].map(e => e.value);
+function data() {
+  const d = { grade: "2" };
+  FIELDS.forEach(f => d[f] = $(f).value.trim());
+  ["programs","autos","roles","classes"].forEach(n => d[n] = picked(n));
+  return d;
+}
+function limit() {
+  const full = picked("autos").length >= 3;
+  document.querySelectorAll("input[name=autos]").forEach(e => e.disabled = full && !e.checked);
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(data())); } catch (e) {} }
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY)); if (!d) return;
+    FIELDS.forEach(f => $(f).value = d[f] || "");
+    ["programs","autos","roles","classes"].forEach(n => document.querySelectorAll(`input[name=${n}]`).forEach(e => e.checked = (d[n] || []).includes(e.value)));
+  } catch (e) {}
+}
+function check() {
+  if (step === 0) {
+    if (!$("agree").checked) return "개인정보 안내에 동의해 주세요.";
+    if (!data().code || !data().cls || !data().num || !data().name) return "입장 코드, 반, 번호, 이름을 모두 입력해 주세요.";
+  }
+  if (step === 4 && !data().give) return "학급에 기여한 점을 적어 주세요.";
+  return "";
+}
+function review() {
+  const d = data();
+  const rows = [["학번·이름", `2학년 ${d.cls}반 ${d.num}번 ${d.name}`],["학교 프로그램", d.programs.join(", ")],["진로특강", d.lecture],["의미 있었던 프로그램", d.best],["자율·자치", d.autos.join(", ")],["자율·자치에서 한 일", d.autoText],["개인활동", d.roles.join(", ")],["맡은 일", d.roleText],["학급 기여", d.give],["학급 프로그램", d.classes.join(", ")],["참여 내용", d.classText]];
+  const dl = $("review"); dl.textContent = "";
+  rows.forEach(([k, v]) => {
+    const t = document.createElement("dt"), x = document.createElement("dd");
+    t.textContent = k; x.textContent = v || "(없음)"; dl.append(t, x);
+  });
+}
+function show(n) {
+  step = n; $("err").textContent = "";
+  pages.forEach((p, i) => p.classList.toggle("show", i === n));
+  [...$("bar").children].forEach((b, i) => b.classList.toggle("on", i <= n));
+  if (n === LAST) review();
+  $("nav").style.display = n > LAST ? "none" : "flex";
+  $("prev").style.display = n === 0 ? "none" : "";
+  $("next").textContent = n === LAST ? "제출하기" : "다음";
+  window.scrollTo(0, 0);
+}
+async function submit() {
+  if (!SCRIPT_URL) { $("err").textContent = "아직 저장소가 연결되지 않았어요. 선생님께 알려주세요."; return; }
+  sending = true; $("next").disabled = true; $("next").textContent = "보내는 중…";
+  try {
+    const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(data()) });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.message);
+    const d = data();
+    $("doneText").textContent = `2학년 ${d.cls}반 ${d.num}번 ${d.name} · ${out.time}`;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    show(LAST + 1);
+  } catch (e) {
+    $("err").textContent = e instanceof TypeError || e instanceof SyntaxError
+      ? "전송하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요." : e.message;
+    $("next").textContent = "제출하기";
+  }
+  sending = false; $("next").disabled = false;
+}
+$("next").onclick = () => {
+  if (sending) return;
+  const m = check(); if (m) { $("err").textContent = m; return; }
+  step === LAST ? submit() : show(step + 1);
+};
+$("prev").onclick = () => { if (!sending) show(step - 1); };
+$("form").onsubmit = e => e.preventDefault();
+$("form").addEventListener("input", () => { limit(); save(); });
+load(); limit(); show(0);
+</script>
+</body>
+</html>
