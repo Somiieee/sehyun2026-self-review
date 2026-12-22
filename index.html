@@ -212,20 +212,37 @@ function show(n) {
   $("next").textContent = n === LAST ? "제출하기" : "다음";
   window.scrollTo(0, 0);
 }
+async function send(body) {
+  const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(body) });
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.message);
+  return out;
+}
+const why = e => e instanceof TypeError || e instanceof SyntaxError
+  ? "전송하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요." : e.message;
+async function enter() {
+  if (!SCRIPT_URL) { $("err").textContent = "아직 저장소가 연결되지 않았어요. 선생님께 알려주세요."; return; }
+  sending = true; $("next").disabled = true; $("next").textContent = "코드 확인 중…"; $("err").textContent = "";
+  try {
+    await send({ action: "check", code: data().code });
+    show(1);
+  } catch (e) {
+    $("err").textContent = why(e);
+    $("next").textContent = "다음";
+  }
+  sending = false; $("next").disabled = false;
+}
 async function submit() {
   if (!SCRIPT_URL) { $("err").textContent = "아직 저장소가 연결되지 않았어요. 선생님께 알려주세요."; return; }
   sending = true; $("next").disabled = true; $("next").textContent = "보내는 중…";
   try {
-    const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(data()) });
-    const out = await res.json();
-    if (!out.ok) throw new Error(out.message);
+    const out = await send(data());
     const d = data();
     $("doneText").textContent = `2학년 ${d.cls}반 ${d.num}번 ${d.name} · ${out.time}`;
     try { localStorage.removeItem(KEY); } catch (e) {}
     show(LAST + 1);
   } catch (e) {
-    $("err").textContent = e instanceof TypeError || e instanceof SyntaxError
-      ? "전송하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요." : e.message;
+    $("err").textContent = why(e);
     $("next").textContent = "제출하기";
   }
   sending = false; $("next").disabled = false;
@@ -233,7 +250,9 @@ async function submit() {
 $("next").onclick = () => {
   if (sending) return;
   const m = check(); if (m) { $("err").textContent = m; return; }
-  step === LAST ? submit() : show(step + 1);
+  if (step === 0) enter();
+  else if (step === LAST) submit();
+  else show(step + 1);
 };
 $("prev").onclick = () => { if (!sending) show(step - 1); };
 $("form").onsubmit = e => e.preventDefault();
